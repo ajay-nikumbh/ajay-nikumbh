@@ -1,4 +1,4 @@
-"""Generate an SVG bar chart of GitHub contributions per year.
+"""Generate an SVG bar chart of GitHub commits per year.
 
 Usage: GITHUB_TOKEN=... python yearly_contributions.py <username> <output.svg>
 """
@@ -37,10 +37,10 @@ def yearly_totals(token, user):
             token,
             """query($u:String!,$f:DateTime!,$t:DateTime!){
                  user(login:$u){contributionsCollection(from:$f,to:$t){
-                   contributionCalendar{totalContributions}}}}""",
+                   totalCommitContributions}}}""",
             {"u": user, "f": f"{year}-01-01T00:00:00Z", "t": f"{year}-12-31T23:59:59Z"},
         )
-        totals[year] = c["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        totals[year] = c["user"]["contributionsCollection"]["totalCommitContributions"]
     return totals
 
 
@@ -58,7 +58,7 @@ def render(totals):
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="GitHub contributions by year">',
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="GitHub commits by year">',
         """<style>
   .bg{fill:#ffffff;stroke:#d0d7de}
   .title{font:600 18px 'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif;fill:#1f2328}
@@ -81,8 +81,8 @@ def render(totals):
         '<stop offset="0" stop-color="#0A66C2"/><stop offset="1" stop-color="#58A6FF"/>'
         "</linearGradient></defs>",
         f'<rect class="bg" x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="10"/>',
-        f'<text class="title" x="{left}" y="34">GitHub Contributions by Year</text>',
-        f'<text class="sub" x="{left}" y="56">{total:,} contributions since {years[0]}</text>',
+        f'<text class="title" x="{left}" y="34">GitHub Commits by Year</text>',
+        f'<text class="sub" x="{left}" y="56">{total:,} commits since {years[0]}</text>',
     ]
     for i in range(5):
         v = axis_max * i / 4

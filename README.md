@@ -87,7 +87,7 @@
 ### GitHub Activity
 
 <p align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/ajay-nikumbh/ajay-nikumbh/output/yearly-contributions.svg" alt="GitHub contributions by year"/>
+  <img width="100%" src="https://raw.githubusercontent.com/ajay-nikumbh/ajay-nikumbh/output/yearly-contributions.svg" alt="GitHub commits by year"/>
 </p>
 
 <p align="center">
