@@ -1,0 +1,36 @@
+name: Yearly contributions chart
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate chart
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/yearly_contributions.py "${{ github.repository_owner }}" dist/yearly-contributions.svg
+
+      - name: Publish to output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "Ajay Nikumbh"
+          git config user.email "37560890+ajay-nikumbh@users.noreply.github.com"
+          git add yearly-contributions.svg
+          git commit -q -m "Update yearly contributions chart"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
