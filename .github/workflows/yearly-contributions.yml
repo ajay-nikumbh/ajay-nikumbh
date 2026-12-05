@@ -22,7 +22,7 @@ jobs:
 
       - name: Generate chart
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.COMMITS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python .github/scripts/yearly_contributions.py "${{ github.repository_owner }}" dist/yearly-contributions.svg
 
       - name: Publish to output branch
